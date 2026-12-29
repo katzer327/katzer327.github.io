@@ -552,17 +552,6 @@ h3 {
   }
 }
 
-.pill-link-dropbox {
-  color: #00aff0;
-  border-color: #00aff0;
-}
-
-.pill-link-dropbox:hover,
-.pill-link-dropbox:focus {
-  color: #1d2129;
-  background: #00aff0;
-}
-
 .pill-link-photos {
   color: #4db6ac;
   border-color: #4db6ac;
