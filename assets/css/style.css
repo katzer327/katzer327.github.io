@@ -483,6 +483,27 @@ h3 {
   }
 }
 
+.service-videos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+
+.service-videos .video-container {
+  margin: 0;
+}
+
+.service-videos iframe {
+  border: 0;
+}
+
+@media only screen and (min-width: 993px) {
+  .service-videos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .pets-photo-strip {
   display: flex;
   gap: 10px;
