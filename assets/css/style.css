@@ -462,6 +462,49 @@ h3 {
   line-height: 2.5rem;
 }
 
+.starset-videos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.starset-videos .video-container {
+  margin: 0;
+}
+
+.starset-videos iframe {
+  border: 0;
+}
+
+@media only screen and (min-width: 993px) {
+  .starset-videos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pets-photo-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  height: 220px;
+  margin: 12px 0 16px;
+  padding-bottom: 4px;
+}
+
+.pets-photo-strip img {
+  flex: 0 0 auto;
+  height: 220px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  border-radius: 5px;
+  scroll-snap-align: start;
+}
+
 .card i.right {
   margin-left: 10px;
 }
