@@ -1,6 +1,7 @@
 (function () {
   var BATCH_SIZE = 30;
   var BASE = "/images/gallery/";
+  var ASSET_VERSION = "20261229";
   var grid = document.getElementById("photo-gallery");
   var loadMoreBtn = document.getElementById("gallery-load-more");
   var statusEl = document.getElementById("gallery-status");
@@ -51,6 +52,7 @@
     button.type = "button";
     button.className = "photo-gallery-item";
     button.setAttribute("aria-label", "Open photo " + (index + 1) + " of " + photos.length);
+    button.style.cssText = "display:block;width:100%;max-width:100%;padding:0;border:0;overflow:hidden;aspect-ratio:1/1;";
 
     var img = document.createElement("img");
     img.src = BASE + photo.thumb;
@@ -59,6 +61,7 @@
     img.decoding = "async";
     img.width = photo.thumbWidth;
     img.height = photo.thumbHeight;
+    img.style.cssText = "display:block;width:100%;height:100%;max-width:100%;max-height:180px;object-fit:cover;";
     button.appendChild(img);
 
     button.addEventListener("click", function () {
@@ -150,7 +153,11 @@
     { passive: true }
   );
 
-  fetch(BASE + "gallery.json")
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(104px, 1fr))";
+  grid.style.gap = "8px";
+
+  fetch(BASE + "gallery.json?v=" + ASSET_VERSION)
     .then(function (response) {
       if (!response.ok) throw new Error("Gallery manifest failed to load");
       return response.json();

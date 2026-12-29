@@ -38,7 +38,54 @@
 <script src="href="https://kit.fontawesome.com/c1a8e629bb.js" crossorigin="anonymous"></script>
 
   <!-- Custom Styles-->
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261229" />
+  <style>
+    /* Critical layout so gallery and pet photos stay sized if a cached stylesheet is stale. */
+    .pets-photo-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      height: 220px;
+      margin: 12px 0 16px;
+    }
+    .pets-photo-strip img {
+      flex: 0 0 auto;
+      height: 220px;
+      width: auto;
+      max-height: 220px;
+      object-fit: contain;
+    }
+    .photo-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 8px;
+    }
+    .photo-gallery-item {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .photo-gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+    }
+    .gallery-lightbox[hidden] {
+      display: none;
+    }
+    .gallery-lightbox-image {
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+    }
+  </style>
   <title>Tony | Memorial Page</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -133,20 +180,6 @@
         -->
         <a aria-label="Navigate to the Education section" href="#education" class="waves-effect waves-dark teal-text"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
       </li>
-
-
-      <li class="bold">
-
-        
-        <a aria-label="Open Tony's Photos in a new tab" href="https://www.dropbox.com/scl/fo/nhwuomxu77fa2ouz3g9x1/AEWLNvTmmZ9trtq92apiOMo?rlkey=znm915i9vlsueegb6vg8m8ggz&st=40o0dp74&dl=0" target="_blank"
-        class="waves-effect waves-dark teal-text"><i class="fa-brands fa-dropbox"></i><span>Download Photos</span></a>  
-      </li>
-            <li class="bold">
-
-        
-        <a aria-label="Open Tony's Memorial Service Videos in a new tab" href="https://www.dropbox.com/scl/fo/qyolb55aqypzclco32nop/AOYZgNP1_ZevD09FmsoZieI?rlkey=oi2my220wowlgbdj7fq8x4wta&st=41o1bkuv&dl=0" target="_blank"
-        class="waves-effect waves-dark teal-text"><i class="fa-brands fa-dropbox"></i><span>Download Videos</span></a>  
-      </li>
     </ul>
   </nav>
 
@@ -181,16 +214,6 @@
       
       <li class="bold">
         <a aria-label="Navigate to the Education section" href="#education" class="waves-effect waves-dark teal-text"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
-      </li>
-      <li class="bold">
-        <a aria-label="Open Tony's Photos in a new tab"
-          href="https://www.dropbox.com/scl/fo/nhwuomxu77fa2ouz3g9x1/AEWLNvTmmZ9trtq92apiOMo?rlkey=znm915i9vlsueegb6vg8m8ggz&st=40o0dp74&dl=0" target="_blank"
-          class="waves-effect waves-dark teal-text"><i class="fa-brands fa-dropbox"></i><span>Download Photos</span></a>
-      </li>
-            <li class="bold">
-        <a aria-label="Open Tony's Videos in a new tab"
-          href="https://www.dropbox.com/scl/fo/qyolb55aqypzclco32nop/AOYZgNP1_ZevD09FmsoZieI?rlkey=oi2my220wowlgbdj7fq8x4wta&st=zpjqpit6&dl=0" target="_blank"
-          class="waves-effect waves-dark teal-text"><i class="fa-brands fa-dropbox"></i><span>Download Videos</span></a>
       </li>
     </ul>
   </nav>
@@ -434,11 +457,11 @@ Willapa Harbor Hospital has a 77-year history of being a community hospital – 
             <div class="role brown-text text-darken-2">Favorite Pets</div>
                       <div class="card-action"></div>
             <ul>
-              <div class="pets-photo-strip">
-                <img src="/assets/img/pets-cat-portrait.jpg" alt="A person holding a fluffy gray cat close to their face" />
-                <img src="/assets/img/pets-dog-selfie.jpg" alt="A person smiling beside a small gray dog" />
-                <img src="/assets/img/pets-cat-floor.jpg" alt="A person lying on the floor next to a long-haired cat" />
-                <img src="/assets/img/pets-child-dog.jpg" alt="A child standing with a black dog indoors" />
+              <div class="pets-photo-strip" style="display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;height:220px;margin:12px 0 16px;">
+                <img src="/assets/img/pets-cat-portrait.jpg" alt="A person holding a fluffy gray cat close to their face" width="165" height="220" style="flex:0 0 auto;height:220px;width:auto;max-height:220px;object-fit:contain;" />
+                <img src="/assets/img/pets-dog-selfie.jpg" alt="A person smiling beside a small gray dog" width="165" height="220" style="flex:0 0 auto;height:220px;width:auto;max-height:220px;object-fit:contain;" />
+                <img src="/assets/img/pets-cat-floor.jpg" alt="A person lying on the floor next to a long-haired cat" width="165" height="220" style="flex:0 0 auto;height:220px;width:auto;max-height:220px;object-fit:contain;" />
+                <img src="/assets/img/pets-child-dog.jpg" alt="A child standing with a black dog indoors" width="303" height="220" style="flex:0 0 auto;height:220px;width:auto;max-height:220px;object-fit:contain;" />
               </div>
 Tony had several animals, cats and dogs: Mango, Ice cream, Butch, Bella
             </ul>
@@ -524,10 +547,10 @@ Tony had several animals, cats and dogs: Mango, Ice cream, Butch, Bella
 
   </main>
 
-  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/gallery.js?v=20261229" defer></script>
 
   <!-- typed.js -->
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.min.js?v=20261229"></script>
   <script type="text/javascript">
     var typed = new Typed('.typing',{
       strings: ["Son", "Brother", "Nephew", "Friend", "Programmer", "Gamer"],
