@@ -921,6 +921,10 @@ small {
     position: relative;
     top: 64px;
   }
+  #photos.section {
+    /* Keep the shifted gallery content, including Load more, inside the section. */
+    padding-bottom: 94px;
+  }
   section#intro {
     margin-bottom: -64px;
   }
